@@ -16,11 +16,11 @@ A aplicação é simples de propósito: o foco do estudo é o que vem em volta d
 |---|---|---|
 | 1. API | FastAPI, busca nos arquivos `.md` e testes com pytest | Pronta |
 | 2. Docker | Imagem sem root, healthcheck e Docker Compose | Pronta |
-| 3. CI/CD | Testes e build automáticos a cada push | **Não iniciada** |
+| 3. CI/CD | GitHub Actions: testes em pull requests e, na `main`, testes e publicação da imagem no ghcr.io | Pronta |
 | 4. Kubernetes | Execução da API em um cluster | **Não iniciada** |
 | 5. IA | Respostas com apoio de IA a partir dos runbooks | **Não iniciada** |
 
-Hoje a busca é por texto simples: não há IA nem banco de dados. A API também não está publicada em nenhum ambiente e só roda localmente.
+Hoje a busca é por texto simples: não há IA nem banco de dados. A API também não está implantada em nenhum ambiente e só roda localmente.
 
 ## Como rodar
 
@@ -93,6 +93,9 @@ Os testes cobrem o `/health`, uma busca com resultado e uma sem resultado. Não 
 
 ```text
 assistente-runbooks/
+├── .github/
+│   └── workflows/
+│       └── ci.yml               # testes e publicação da imagem
 ├── app/
 │   └── main.py                  # API: rotas /health e /buscar
 ├── runbooks/                    # runbooks fictícios em Markdown
